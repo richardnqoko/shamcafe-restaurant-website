@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9822369276254559"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Order confirmation from ShamCafé">
+  
+  <title>Order Confirmation | ShamCafé</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="index.html">Sham<span class="logo-accent">Café</span></a>
+      </div>
+      <ul class="nav-menu" id="nav-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="menu.html" class="nav-link">Menu</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+        <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        <li class="nav-item"><a href="careers.html" class="nav-link">Careers</a></li>
+        <li class="nav-item">
+          <a href="cart.html" class="nav-link cart-link">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Confirmation Section -->
+  <section class="content-page">
+    <div class="container">
+      <div class="content-section" style="text-align: center; max-width: 600px; margin: 0 auto;">
+        <div style="font-size: 4rem; color: var(--primary-color); margin-bottom: 1rem;">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h1 style="color: var(--text-dark); margin-bottom: 1rem;">Order Confirmed!</h1>
+        <p style="color: var(--text-light); margin-bottom: 2rem; font-size: 1.1rem;">
+          Thank you for your order. We've received it and will start preparing your meal right away.
+        </p>
+        
+        <div id="order-details" style="text-align: left; background: var(--bg-light); padding: 2rem; border-radius: var(--border-radius); margin-bottom: 2rem;">
+          <!-- Order details will be loaded here -->
+        </div>
+        
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="index.html" class="btn btn-primary">Back to Home</a>
+          <a href="menu.html" class="btn btn-outline">Order More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Sham<span class="logo-accent">Café</span></h3>
+          <p>Your neighborhood restaurant serving authentic flavors and warm hospitality since 2015.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Opening Hours</h4>
+          <ul class="hours-list">
+            <li><span>Monday - Friday:</span> 08:00 AM - 19:00 PM</li>
+            <li><span>Saturday:</span> 09:30 AM - 17:30 PM</li>
+            <li><span>Sunday:</span> 10:30 AM - 15:30 PM</li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>More</h4>
+          <ul>
+            <li><a href="blog.html">Our Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html#reservation">Reservations</a></li>
+            <li><a href="contact.html#catering">Catering</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 ShamCafé. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="menu-data.js"></script>
+  <script src="cart.js"></script>
+  <script>
+    // Load order details
+    document.addEventListener('DOMContentLoaded', function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const orderId = urlParams.get('orderId');
+      
+      if (orderId) {
+        const orders = JSON.parse(localStorage.getItem('orders')) || [];
+        const order = orders.find(o => o.orderId === orderId);
+        
+        if (order) {
+          const orderDetails = document.getElementById('order-details');
+          const orderDate = new Date(order.date).toLocaleString();
+          
+          orderDetails.innerHTML = `
+            <h3 style="margin-bottom: 1rem; color: var(--text-dark);">Order Details</h3>
+            <p><strong>Order ID:</strong> ${order.orderId}</p>
+            <p><strong>Date:</strong> ${orderDate}</p>
+            <p><strong>Customer:</strong> ${order.customer.firstName} ${order.customer.lastName}</p>
+            <p><strong>Email:</strong> ${order.customer.email}</p>
+            <p><strong>Phone:</strong> ${order.customer.phone}</p>
+            <p><strong>Delivery Address:</strong> ${order.customer.address}, ${order.customer.city} ${order.customer.zipCode}</p>
+            <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid var(--bg-light);">
+            <h4 style="margin-bottom: 1rem;">Items Ordered:</h4>
+            ${order.items.map(item => `
+              <p style="margin-bottom: 0.5rem;">
+                ${item.name} x${item.quantity} - $${(item.price * item.quantity).toFixed(2)}
+              </p>
+            `).join('')}
+            <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid var(--bg-light);">
+            <p style="font-size: 1.2rem; font-weight: 700; color: var(--primary-color);">
+              Total: $${order.total.toFixed(2)}
+            </p>
+          `;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

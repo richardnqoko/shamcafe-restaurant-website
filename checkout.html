@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9822369276254559"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Complete your order at ShamCafé">
+  
+  <title>Checkout | ShamCafé</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="index.html">Sham<span class="logo-accent">Café</span></a>
+      </div>
+      <ul class="nav-menu" id="nav-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="menu.html" class="nav-link">Menu</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+        <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        <li class="nav-item"><a href="careers.html" class="nav-link">Careers</a></li>
+        <li class="nav-item">
+          <a href="cart.html" class="nav-link cart-link">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Checkout</h1>
+      <p>Complete your order</p>
+    </div>
+  </div>
+
+  <!-- Checkout Page -->
+  <section class="checkout-page">
+    <div class="container">
+      <div class="checkout-container">
+        <form id="checkout-form" class="checkout-content">
+          <div class="checkout-form">
+            <!-- Personal Information -->
+            <div class="form-section">
+              <h3><i class="fas fa-user"></i> Personal Information</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">First Name *</label>
+                  <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Last Name *</label>
+                  <input type="text" id="lastName" name="lastName" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email *</label>
+                  <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone *</label>
+                  <input type="tel" id="phone" name="phone" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Delivery Address -->
+            <div class="form-section">
+              <h3><i class="fas fa-map-marker-alt"></i> Delivery Address</h3>
+              <div class="form-group">
+                <label for="address">Street Address *</label>
+                <input type="text" id="address" name="address" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="city">City *</label>
+                  <input type="text" id="city" name="city" required>
+                </div>
+                <div class="form-group">
+                  <label for="zipCode">ZIP Code *</label>
+                  <input type="text" id="zipCode" name="zipCode" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="form-section">
+              <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+              <div class="form-group">
+                <label for="paymentMethod">Select Payment Method *</label>
+                <select id="paymentMethod" name="paymentMethod" required onchange="togglePaymentFields()">
+                  <option value="">Select a payment method</option>
+                  <option value="card">Credit/Debit Card</option>
+                  <option value="cash">Cash on Delivery</option>
+                  <option value="paypal">PayPal</option>
+                </select>
+              </div>
+              <div id="card-fields" style="display: none;">
+                <div class="form-group">
+                  <label for="cardNumber">Card Number *</label>
+                  <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="expiryDate">Expiry Date *</label>
+                    <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" maxlength="5">
+                  </div>
+                  <div class="form-group">
+                    <label for="cvv">CVV *</label>
+                    <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Special Instructions -->
+            <div class="form-section">
+              <h3><i class="fas fa-sticky-note"></i> Special Instructions</h3>
+              <div class="form-group">
+                <label for="specialInstructions">Delivery Notes (Optional)</label>
+                <textarea id="specialInstructions" name="specialInstructions" rows="4" placeholder="Any special delivery instructions or dietary requirements..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="checkout-btn">
+              <i class="fas fa-lock"></i> Place Order
+            </button>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="order-summary">
+            <h3>Order Summary</h3>
+            <div id="order-summary-items">
+              <!-- Order items will be loaded here -->
+            </div>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="order-subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax (15%)</span>
+              <span id="order-tax">$0.00</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span id="order-total">$0.00</span>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Sham<span class="logo-accent">Café</span></h3>
+          <p>Your neighborhood restaurant serving authentic flavors and warm hospitality since 2015.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Opening Hours</h4>
+          <ul class="hours-list">
+            <li><span>Monday - Friday:</span> 08:00 AM - 19:00 PM</li>
+            <li><span>Saturday:</span> 09:30 AM - 17:30 PM</li>
+            <li><span>Sunday:</span> 10:30 AM - 15:30 PM</li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>More</h4>
+          <ul>
+            <li><a href="blog.html">Our Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html#reservation">Reservations</a></li>
+            <li><a href="contact.html#catering">Catering</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 ShamCafé. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="menu-data.js"></script>
+  <script src="cart.js"></script>
+  <script>
+    function togglePaymentFields() {
+      const paymentMethod = document.getElementById('paymentMethod').value;
+      const cardFields = document.getElementById('card-fields');
+      
+      if (paymentMethod === 'card') {
+        cardFields.style.display = 'block';
+        document.getElementById('cardNumber').required = true;
+        document.getElementById('expiryDate').required = true;
+        document.getElementById('cvv').required = true;
+      } else {
+        cardFields.style.display = 'none';
+        document.getElementById('cardNumber').required = false;
+        document.getElementById('expiryDate').required = false;
+        document.getElementById('cvv').required = false;
+      }
+    }
+    
+    // Update order summary totals
+    function updateOrderSummary() {
+      const subtotal = getCartTotal();
+      const tax = subtotal * 0.15;
+      const total = subtotal + tax;
+      
+      document.getElementById('order-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('order-tax').textContent = `$${tax.toFixed(2)}`;
+      document.getElementById('order-total').textContent = `$${total.toFixed(2)}`;
+    }
+    
+    // Call updateOrderSummary when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      updateOrderSummary();
+    });
+  </script>
+</body>
+</html>

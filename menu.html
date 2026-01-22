@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9822369276254559"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse our full menu - appetizers, mains, desserts, and beverages at ShamCafé">
+  
+  <title>Menu | ShamCafé</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="index.html">Sham<span class="logo-accent">Café</span></a>
+      </div>
+      <ul class="nav-menu" id="nav-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="menu.html" class="nav-link active">Menu</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+        <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        <li class="nav-item"><a href="careers.html" class="nav-link">Careers</a></li>
+        <li class="nav-item">
+          <a href="cart.html" class="nav-link cart-link">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Our Menu</h1>
+      <p>Discover our delicious selection of dishes</p>
+    </div>
+  </div>
+
+  <!-- Menu Page -->
+  <section class="menu-page">
+    <div class="container">
+      <div class="menu-filters">
+        <button class="filter-btn active" data-category="all">All Items</button>
+        <button class="filter-btn" data-category="appetizers">Appetizers</button>
+        <button class="filter-btn" data-category="mains">Main Courses</button>
+        <button class="filter-btn" data-category="desserts">Desserts</button>
+        <button class="filter-btn" data-category="beverages">Beverages</button>
+      </div>
+      
+      <div class="menu-grid" id="menu-grid">
+        <!-- Menu items will be loaded here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Sham<span class="logo-accent">Café</span></h3>
+          <p>Your neighborhood restaurant serving authentic flavors and warm hospitality since 2015.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Opening Hours</h4>
+          <ul class="hours-list">
+            <li><span>Monday - Friday:</span> 08:00 AM - 19:00 PM</li>
+            <li><span>Saturday:</span> 09:30 AM - 17:30 PM</li>
+            <li><span>Sunday:</span> 10:30 AM - 15:30 PM</li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>More</h4>
+          <ul>
+            <li><a href="blog.html">Our Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html#reservation">Reservations</a></li>
+            <li><a href="contact.html#catering">Catering</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 ShamCafé. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="menu-data.js"></script>
+  <script src="cart.js"></script>
+  <script>
+    // Load menu items
+    function loadMenuItems(category = 'all') {
+      const menuGrid = document.getElementById('menu-grid');
+      let items;
+      
+      if (category === 'all') {
+        items = getAllMenuItems();
+      } else {
+        items = getItemsByCategory(category);
+      }
+      
+      menuGrid.innerHTML = items.map(item => createMenuItemHTML(item)).join('');
+      
+      // Add event listeners
+      menuGrid.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const itemId = parseInt(this.dataset.id);
+          addToCart(itemId);
+        });
+      });
+    }
+    
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const category = this.dataset.category;
+        loadMenuItems(category);
+      });
+    });
+    
+    // Load all items on page load
+    loadMenuItems();
+  </script>
+</body>
+</html>

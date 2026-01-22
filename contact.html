@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9822369276254559"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact ShamCafé - reservations, catering, and general inquiries">
+  
+  <title>Contact Us | ShamCafé</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="index.html">Sham<span class="logo-accent">Café</span></a>
+      </div>
+      <ul class="nav-menu" id="nav-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="menu.html" class="nav-link">Menu</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+        <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link active">Contact</a></li>
+        <li class="nav-item"><a href="careers.html" class="nav-link">Careers</a></li>
+        <li class="nav-item">
+          <a href="cart.html" class="nav-link cart-link">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you</p>
+    </div>
+  </div>
+
+  <!-- Contact Page -->
+  <section class="content-page">
+    <div class="container">
+      <div class="content-section">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+          <div>
+            <h2>Get in Touch</h2>
+            <p style="margin-bottom: 2rem;">
+              Have a question, want to make a reservation, or need catering services? 
+              We're here to help! Reach out to us using any of the methods below.
+            </p>
+            
+            <div class="info-item" style="margin-bottom: 2rem;">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <h4>Address</h4>
+                <p>District Six, Cape Town, 7925<br>South Africa</p>
+              </div>
+            </div>
+            
+            <div class="info-item" style="margin-bottom: 2rem;">
+              <i class="fas fa-phone"></i>
+              <div>
+                <h4>Phone</h4>
+                <p>+27 21 123 4567</p>
+              </div>
+            </div>
+            
+            <div class="info-item" style="margin-bottom: 2rem;">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <h4>Email</h4>
+                <p>info@shamcafe.co.za</p>
+              </div>
+            </div>
+            
+            <div class="info-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <h4>Opening Hours</h4>
+                <p>
+                  Monday - Friday: 08:00 AM - 19:00 PM<br>
+                  Saturday: 09:30 AM - 17:30 PM<br>
+                  Sunday: 10:30 AM - 15:30 PM
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h2>Send us a Message</h2>
+            <form id="contact-form" style="margin-top: 1.5rem;">
+              <div class="form-group">
+                <label for="contact-name">Name *</label>
+                <input type="text" id="contact-name" name="name" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email *</label>
+                <input type="email" id="contact-email" name="email" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-phone">Phone</label>
+                <input type="tel" id="contact-phone" name="phone">
+              </div>
+              <div class="form-group">
+                <label for="contact-subject">Subject *</label>
+                <select id="contact-subject" name="subject" required>
+                  <option value="">Select a subject</option>
+                  <option value="reservation">Table Reservation</option>
+                  <option value="catering">Catering Inquiry</option>
+                  <option value="general">General Inquiry</option>
+                  <option value="feedback">Feedback</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="contact-message">Message *</label>
+                <textarea id="contact-message" name="message" rows="6" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-section" id="reservation">
+        <h2>Make a Reservation</h2>
+        <p style="margin-bottom: 2rem;">
+          Planning a special dinner or gathering? Reserve a table with us and we'll make sure 
+          everything is perfect for your visit.
+        </p>
+        <form id="reservation-form" style="max-width: 600px;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reservation-name">Name *</label>
+              <input type="text" id="reservation-name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label for="reservation-phone">Phone *</label>
+              <input type="tel" id="reservation-phone" name="phone" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reservation-date">Date *</label>
+              <input type="date" id="reservation-date" name="date" required>
+            </div>
+            <div class="form-group">
+              <label for="reservation-time">Time *</label>
+              <input type="time" id="reservation-time" name="time" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reservation-guests">Number of Guests *</label>
+            <input type="number" id="reservation-guests" name="guests" min="1" max="20" required>
+          </div>
+          <div class="form-group">
+            <label for="reservation-notes">Special Requests</label>
+            <textarea id="reservation-notes" name="notes" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Reserve Table</button>
+        </form>
+      </div>
+
+      <div class="content-section" id="catering">
+        <h2>Catering Services</h2>
+        <p style="margin-bottom: 2rem;">
+          Planning an event? Let us cater it! We offer full-service catering for corporate events, 
+          parties, weddings, and more. Contact us to discuss your needs and get a custom quote.
+        </p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-briefcase"></i>
+            </div>
+            <h3>Corporate Events</h3>
+            <p>Professional catering for meetings and corporate gatherings</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-birthday-cake"></i>
+            </div>
+            <h3>Private Parties</h3>
+            <p>Make your celebration special with our catering services</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <h3>Weddings</h3>
+            <p>Elegant catering for your special day</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Custom Menus</h3>
+            <p>We'll create a menu tailored to your event</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <h2>Find Us</h2>
+        <div class="map-container" style="margin-top: 2rem;">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6620.669880551493!2d18.431864!3d-33.9325125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1dcc5d817e89d83d%3A0x1959fc913fdb568a!2sDistrict%20Six%2C%20Cape%20Town%2C%207925%2C%20South%20Africa!5e0!3m2!1sen!2sus!4v1699969106480!5m2!1sen!2sus" 
+            width="100%" 
+            height="450" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Sham<span class="logo-accent">Café</span></h3>
+          <p>Your neighborhood restaurant serving authentic flavors and warm hospitality since 2015.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Opening Hours</h4>
+          <ul class="hours-list">
+            <li><span>Monday - Friday:</span> 08:00 AM - 19:00 PM</li>
+            <li><span>Saturday:</span> 09:30 AM - 17:30 PM</li>
+            <li><span>Sunday:</span> 10:30 AM - 15:30 PM</li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>More</h4>
+          <ul>
+            <li><a href="blog.html">Our Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html#reservation">Reservations</a></li>
+            <li><a href="contact.html#catering">Catering</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 ShamCafé. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="menu-data.js"></script>
+  <script src="cart.js"></script>
+  <script>
+    // Handle contact form submission
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you for your message! We will get back to you soon.');
+      this.reset();
+    });
+    
+    // Handle reservation form submission
+    document.getElementById('reservation-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Reservation request received! We will confirm your reservation shortly.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
